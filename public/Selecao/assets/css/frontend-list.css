@@ -1,0 +1,194 @@
+body.frontend-list {
+    background: var(--page-bg-alt);
+}
+
+.aduan-page {
+    min-height: 100vh;
+    padding: 72px 0 56px;
+    position: relative;
+    overflow: hidden;
+}
+
+.aduan-page::before,
+.aduan-page::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(10px);
+    z-index: 0;
+}
+
+.aduan-page::before {
+    width: 320px;
+    height: 320px;
+    top: -120px;
+    right: -90px;
+    background: rgba(255, 107, 53, 0.14);
+}
+
+.aduan-page::after {
+    width: 260px;
+    height: 260px;
+    bottom: -100px;
+    left: -80px;
+    background: rgba(32, 104, 255, 0.12);
+}
+
+.aduan-shell {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-panel {
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.96), rgba(255, 154, 60, 0.92));
+    color: #fff;
+    border-radius: 32px;
+    padding: 38px;
+    box-shadow: 0 24px 60px rgba(255, 107, 53, 0.22);
+}
+
+.hero-panel h1 {
+    font-size: clamp(2rem, 3vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 14px;
+}
+
+.hero-panel p {
+    margin-bottom: 0;
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.hero-badge {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    backdrop-filter: blur(8px);
+}
+
+.stat-card,
+.filter-panel,
+.empty-card {
+    border-radius: 24px;
+}
+
+.stat-card {
+    padding: 22px 24px;
+    height: 100%;
+}
+
+.stat-card .icon-wrap {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+}
+
+.stat-card .stat-value {
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.stat-card .stat-label {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.icon-total {
+    background: rgba(32, 104, 255, 0.14);
+    color: #2450dd;
+}
+
+.icon-process {
+    background: var(--warning-soft);
+    color: #a56000;
+}
+
+.icon-done {
+    background: var(--success-soft);
+    color: #177245;
+}
+
+.filter-panel {
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+}
+
+.filter-panel .form-control,
+.filter-panel .form-select {
+    border-radius: 14px;
+    min-height: 48px;
+    border-color: rgba(23, 35, 60, 0.12);
+    box-shadow: none;
+}
+
+.filter-panel .form-control:focus,
+.filter-panel .form-select:focus {
+    border-color: rgba(255, 107, 53, 0.55);
+    box-shadow: 0 0 0 0.18rem rgba(255, 107, 53, 0.14);
+}
+
+.aduan-card {
+    border-radius: 24px;
+    padding: 22px;
+}
+
+.empty-card {
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.empty-card i {
+    font-size: 2.4rem;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: inline-block;
+}
+
+.results-text {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+    .aduan-page {
+        padding-top: 44px;
+    }
+
+    .hero-panel {
+        padding: 28px 24px;
+        border-radius: 24px;
+    }
+
+    .aduan-card {
+        padding: 18px;
+    }
+}

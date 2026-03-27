@@ -1,0 +1,187 @@
+:root {
+    --page-bg: linear-gradient(180deg, #fff6ef 0%, #ffffff 34%, #f2f7ff 100%);
+    --page-bg-alt: linear-gradient(180deg, #fff7ef 0%, #fff 28%, #f5f8ff 100%);
+    --ink: #17233c;
+    --muted: #68758b;
+    --border: rgba(23, 35, 60, 0.08);
+    --shadow: 0 24px 70px rgba(15, 23, 42, 0.1);
+    --card-shadow: 0 22px 55px rgba(15, 23, 42, 0.08);
+    --accent: #ff6b35;
+    --accent-soft: rgba(255, 107, 53, 0.12);
+    --success-soft: rgba(29, 153, 87, 0.14);
+    --warning-soft: rgba(242, 161, 0, 0.18);
+    --panel-bg: rgba(255, 255, 255, 0.88);
+}
+
+body.frontend-clean {
+    background: var(--page-bg);
+    color: var(--ink);
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 18px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-pill.proses {
+    background: var(--warning-soft);
+    color: #8b5400;
+}
+
+.status-pill.selesai {
+    background: var(--success-soft);
+    color: #14683f;
+}
+
+.frontend-surface,
+.aduan-card,
+.response-card,
+.empty-response,
+.empty-card,
+.filter-panel,
+.stat-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.aduan-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.aduan-card {
+    padding: 24px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.aduan-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(255, 107, 53, 0.08), transparent 42%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.aduan-link:hover .aduan-card {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.14);
+    border-color: rgba(255, 107, 53, 0.22);
+}
+
+.aduan-link:hover .aduan-card::before {
+    opacity: 1;
+}
+
+.aduan-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.aduan-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.aduan-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.aduan-name {
+    font-size: 1.18rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--ink);
+}
+
+.aduan-location {
+    color: var(--muted);
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.aduan-text {
+    color: #41516f;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.aduan-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.read-more {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+    .aduan-card,
+    .response-card,
+    .empty-response,
+    .empty-card,
+    .filter-panel,
+    .stat-card {
+        border-radius: 24px;
+    }
+}
