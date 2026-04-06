@@ -1,76 +1,90 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Login') }}</div>
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="auth-panel auth-panel-brand d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="auth-kicker">Portal Aduan</span>
+                        <h1>Masuk dan pantau laporan dengan lebih cepat.</h1>
+                        <p>Akses akun Anda untuk mengirim pengaduan, memantau progres, dan menerima tanggapan dari petugas dalam satu tempat.</p>
+                    </div>
+                    <div class="auth-feature-list">
+                        <div class="auth-feature">
+                            <strong>Pelacakan status jelas</strong>
+                            <span>Lihat perkembangan laporan dari masuk sampai ditanggapi.</span>
+                        </div>
+                        <div class="auth-feature">
+                            <strong>Alur sederhana</strong>
+                            <span>Form lebih fokus, nyaman dipakai di desktop maupun mobile.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="auth-panel auth-panel-form">
+                    <div class="auth-form-header">
+                        <h2>{{ __('Login') }}</h2>
+                        <p>Masukkan email dan password untuk melanjutkan ke dashboard pengaduan.</p>
+                    </div>
 
-                <div class="card-body">
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
 
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
+                        <div class="mb-3">
+                            <label for="email" class="auth-label">{{ __('Email Address') }}</label>
+                            <input id="email" type="email" class="form-control auth-input @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="nama@email.com">
 
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
+                            @error('email')
+                                <span class="invalid-feedback d-block" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
 
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                        <div class="mb-3">
+                            <label for="password" class="auth-label">{{ __('Password') }}</label>
+                            <div class="auth-input-wrap">
+                                <input id="password" type="password" class="form-control auth-input @error('password') is-invalid @enderror" name="password" required autocomplete="current-password" placeholder="Masukkan password">
+                                <button type="button" class="auth-toggle-password" data-toggle-password="#password" aria-pressed="false">Show</button>
                             </div>
+
+                            @error('password')
+                                <span class="invalid-feedback d-block" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
                         </div>
 
-                        <div class="row mb-3">
-                            <div class="col-md-6 offset-md-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                    <label class="form-check-label" for="remember">
-                                        {{ __('Remember Me') }}
-                                    </label>
-                                </div>
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                            <div class="form-check m-0">
+                                <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                                <label class="form-check-label" for="remember">
+                                    {{ __('Remember Me') }}
+                                </label>
                             </div>
+
+                            @if (Route::has('password.request'))
+                                <a class="auth-link" href="{{ route('password.request') }}">
+                                    {{ __('Forgot Your Password?') }}
+                                </a>
+                            @endif
                         </div>
 
-                        <div class="row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Login') }}
-                                </button>
-
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
+                        <button type="submit" class="btn auth-submit">
+                            {{ __('Login') }}
+                        </button>
                     </form>
 
+                    <div class="auth-divider">Belum punya akun?</div>
+                    <p class="auth-helper-text mt-3 mb-0">
+                        <a class="auth-link" href="{{ route('register') }}">Buat akun masyarakat</a> untuk mulai mengirim pengaduan.
+                    </p>
                 </div>
-
             </div>
         </div>
     </div>
 </div>
-
 @endsection
