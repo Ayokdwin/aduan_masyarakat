@@ -30,6 +30,18 @@
                         <p>Masukkan email dan password untuk melanjutkan ke dashboard pengaduan.</p>
                     </div>
 
+                    @if (session('success'))
+                        <div class="auth-status" role="alert">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="auth-status" role="alert" style="border-color: rgba(220, 53, 69, 0.18); background: rgba(220, 53, 69, 0.08); color: #b42318;">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
 

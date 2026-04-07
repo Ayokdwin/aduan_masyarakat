@@ -14,6 +14,8 @@
     <link href="{{ asset('Selecao') }}/assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="{{ asset('Selecao') }}/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('Selecao') }}/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link href="{{ asset('Selecao') }}/assets/css/style.css" rel="stylesheet">
     <link href="{{ asset('Selecao') }}/assets/css/frontend-shared.css" rel="stylesheet">
     <link href="{{ asset('Selecao') }}/assets/css/frontend-home.css" rel="stylesheet">
@@ -166,16 +168,41 @@
 
                                     <div class="row g-3">
                                         <div class="col-md-6">
-                                            <input type="text" name="nama" class="form-control" id="nama" placeholder="Nama pelapor" required>
+                                            <input type="text" name="nama" class="form-control" id="nama" placeholder="Nama pelapor" value="{{ old('nama') }}" required>
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="text" class="form-control" name="nik" id="nik" placeholder="NIK" required>
+                                            <input type="text" class="form-control" name="nik" id="nik" placeholder="NIK" value="{{ old('nik') }}" required>
                                         </div>
                                         <div class="col-12">
-                                            <input type="text" class="form-control" name="alamat" id="alamat" placeholder="Lokasi kejadian" required>
+                                            <label for="alamat" class="form-label fw-semibold">Alamat atau lokasi kejadian</label>
+                                            <input type="text" class="form-control" name="alamat" id="alamat" placeholder="Lokasi kejadian" value="{{ old('alamat') }}" required>
+                                            <input type="hidden" name="latitude" id="latitude" value="{{ old('latitude') }}">
+                                            <input type="hidden" name="longitude" id="longitude" value="{{ old('longitude') }}">
                                         </div>
                                         <div class="col-12">
-                                            <textarea class="form-control" name="isi_laporan" rows="5" placeholder="Jelaskan aduan Anda secara singkat, jelas, dan lengkap" required></textarea>
+                                            <div class="map-picker-card">
+                                                <div class="map-picker-head">
+                                                    <div>
+                                                        <h3 class="map-picker-title">Pilih titik di peta</h3>
+                                                        <p class="map-picker-text mb-0">Klik peta atau pakai lokasi saat ini untuk mengisi alamat dengan lebih akurat.</p>
+                                                    </div>
+                                                    <button type="button" class="map-action-btn" id="useCurrentLocation">
+                                                        <i class="bi bi-crosshair"></i>
+                                                        <span>Lokasi saya</span>
+                                                    </button>
+                                                </div>
+                                                <div id="reportMap" class="report-map" aria-label="Peta lokasi laporan"></div>
+                                                <div class="map-picker-footer">
+                                                    <span id="mapStatus" class="map-status">Belum ada titik dipilih.</span>
+                                                    <a href="#" id="openInMaps" class="map-link d-none" target="_blank" rel="noopener noreferrer">
+                                                        <i class="bi bi-box-arrow-up-right"></i>
+                                                        <span>Buka di OpenStreetMap</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <textarea class="form-control" name="isi_laporan" rows="5" placeholder="Jelaskan aduan Anda secara singkat, jelas, dan lengkap" required>{{ old('isi_laporan') }}</textarea>
                                         </div>
                                         <div class="col-12">
                                             <div class="file-input">
@@ -301,6 +328,8 @@
 
     <script src="{{ asset('Selecao') }}/assets/vendor/aos/aos.js"></script>
     <script src="{{ asset('Selecao') }}/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         AOS.init();
@@ -312,6 +341,107 @@
                 text: '{{ $message }}'
             })
         @endif
+
+        const addressInput = document.getElementById('alamat');
+        const latitudeInput = document.getElementById('latitude');
+        const longitudeInput = document.getElementById('longitude');
+        const mapStatus = document.getElementById('mapStatus');
+        const openInMaps = document.getElementById('openInMaps');
+        const useCurrentLocation = document.getElementById('useCurrentLocation');
+        const mapElement = document.getElementById('reportMap');
+
+        if (mapElement && window.L) {
+            const defaultCoords = [-7.7956, 110.3695];
+            const initialLat = parseFloat(latitudeInput.value);
+            const initialLng = parseFloat(longitudeInput.value);
+            const hasInitialCoords = !Number.isNaN(initialLat) && !Number.isNaN(initialLng);
+            const map = L.map(mapElement, {
+                scrollWheelZoom: false,
+            }).setView(hasInitialCoords ? [initialLat, initialLng] : defaultCoords, hasInitialCoords ? 15 : 12);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors',
+            }).addTo(map);
+
+            let marker = null;
+
+            const updateMapLink = (lat, lng) => {
+                openInMaps.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
+                openInMaps.classList.remove('d-none');
+            };
+
+            const updateMarker = (lat, lng) => {
+                if (!marker) {
+                    marker = L.marker([lat, lng]).addTo(map);
+                } else {
+                    marker.setLatLng([lat, lng]);
+                }
+
+                latitudeInput.value = lat.toFixed(7);
+                longitudeInput.value = lng.toFixed(7);
+                updateMapLink(lat, lng);
+            };
+
+            const setStatus = (message, isError = false) => {
+                mapStatus.textContent = message;
+                mapStatus.classList.toggle('is-error', isError);
+            };
+
+            const reverseGeocode = async (lat, lng) => {
+                setStatus('Mengambil detail alamat dari titik yang dipilih...');
+
+                try {
+                    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+
+                    if (!response.ok) {
+                        throw new Error('reverse-geocoding-failed');
+                    }
+
+                    const data = await response.json();
+                    const resolvedAddress = data.display_name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+
+                    addressInput.value = resolvedAddress;
+                    setStatus(`Titik dipilih: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+                } catch (error) {
+                    addressInput.value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+                    setStatus('Titik tersimpan, tetapi alamat detail tidak berhasil diambil. Anda masih bisa edit alamat manual.', true);
+                }
+            };
+
+            const chooseLocation = async (lat, lng, zoom = 16) => {
+                updateMarker(lat, lng);
+                map.setView([lat, lng], zoom);
+                await reverseGeocode(lat, lng);
+            };
+
+            map.on('click', async (event) => {
+                await chooseLocation(event.latlng.lat, event.latlng.lng);
+            });
+
+            useCurrentLocation?.addEventListener('click', () => {
+                if (!navigator.geolocation) {
+                    setStatus('Browser ini tidak mendukung geolocation.', true);
+                    return;
+                }
+
+                setStatus('Mengambil lokasi perangkat...');
+
+                navigator.geolocation.getCurrentPosition(async (position) => {
+                    await chooseLocation(position.coords.latitude, position.coords.longitude);
+                }, () => {
+                    setStatus('Lokasi perangkat tidak bisa diakses. Silakan klik titik di peta.', true);
+                }, {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                });
+            });
+
+            if (hasInitialCoords) {
+                updateMarker(initialLat, initialLng);
+                setStatus(`Titik tersimpan: ${initialLat.toFixed(5)}, ${initialLng.toFixed(5)}`);
+            }
+        }
     </script>
 
     <script src="{{ asset('Selecao') }}/assets/js/main.js"></script>

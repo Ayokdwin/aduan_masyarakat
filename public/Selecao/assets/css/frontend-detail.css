@@ -111,6 +111,30 @@ body.frontend-detail {
     padding-top: 28px;
 }
 
+.location-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.map-open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.detail-map {
+    height: 320px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(23, 35, 60, 0.08);
+}
+
 .section-title {
     font-size: 1.1rem;
     font-weight: 800;
@@ -257,5 +281,13 @@ body.frontend-detail {
 
     .response-head {
         flex-direction: column;
+    }
+
+    .location-head {
+        flex-direction: column;
+    }
+
+    .detail-map {
+        height: 260px;
     }
 }

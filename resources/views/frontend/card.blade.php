@@ -11,6 +11,8 @@
     <link href="{{ asset('Selecao') }}/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
     <link href="{{ asset('Selecao') }}/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('Selecao') }}/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link href="{{ asset('Selecao') }}/assets/css/frontend-shared.css" rel="stylesheet">
     <link href="{{ asset('Selecao') }}/assets/css/frontend-detail.css" rel="stylesheet">
 </head>
@@ -18,6 +20,7 @@
 <body class="frontend-clean frontend-detail">
     @php
         $fotoPath = $pengaduan->foto ? asset('img/' . $pengaduan->foto) : null;
+        $hasCoordinates = ! is_null($pengaduan->latitude) && ! is_null($pengaduan->longitude);
     @endphp
 
     <section class="detail-page">
@@ -68,6 +71,25 @@
                     <h2 class="section-title">Isi Laporan</h2>
                     <p class="report-text">{{ $pengaduan->isi_laporan }}</p>
                 </div>
+
+                @if ($hasCoordinates)
+                    <div class="content-card">
+                        <div class="location-head">
+                            <div>
+                                <h2 class="section-title mb-2">Titik Lokasi</h2>
+                                <p class="lead-text mb-0">Lokasi laporan dipilih langsung dari peta saat pengaduan dibuat.</p>
+                            </div>
+                            <a href="https://www.openstreetmap.org/?mlat={{ $pengaduan->latitude }}&mlon={{ $pengaduan->longitude }}#map=17/{{ $pengaduan->latitude }}/{{ $pengaduan->longitude }}"
+                                class="map-open-link" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                                <span>Buka di peta</span>
+                            </a>
+                        </div>
+                        <div id="detailMap" class="detail-map"
+                            data-lat="{{ $pengaduan->latitude }}"
+                            data-lng="{{ $pengaduan->longitude }}"></div>
+                    </div>
+                @endif
 
                 @if ($fotoPath)
                     <div class="image-card">
@@ -125,13 +147,34 @@
     </section>
 
     <script src="{{ asset('Selecao') }}/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script>
         const printButton = document.getElementById('print');
+        const detailMap = document.getElementById('detailMap');
 
         if (printButton) {
             printButton.addEventListener('click', function () {
                 window.print();
             });
+        }
+
+        if (detailMap && window.L) {
+            const lat = parseFloat(detailMap.dataset.lat);
+            const lng = parseFloat(detailMap.dataset.lng);
+
+            if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+                const map = L.map(detailMap, {
+                    scrollWheelZoom: false,
+                }).setView([lat, lng], 16);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap contributors',
+                }).addTo(map);
+
+                L.marker([lat, lng]).addTo(map);
+            }
         }
     </script>
 </body>

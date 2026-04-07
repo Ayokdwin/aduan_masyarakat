@@ -20,6 +20,8 @@ class FrontendController extends Controller
         'nama'=> 'required',
         'nik' => 'required',
         'alamat'=>'required',
+        'latitude' => 'nullable|numeric|between:-90,90',
+        'longitude' => 'nullable|numeric|between:-180,180',
         'isi_laporan'=> 'required',
         'foto' => 'required|file|image|max:2048',
    ]);
@@ -33,6 +35,8 @@ class FrontendController extends Controller
     'nama'=> $request->nama,
     'nik'=> $request->nik,
     'alamat'=> $request->alamat,
+    'latitude'=> $request->latitude,
+    'longitude'=> $request->longitude,
     'isi_laporan'=>$request->isi_laporan,
     'foto'=>$file_name,
     'status' => 'proses',
