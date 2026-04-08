@@ -106,6 +106,10 @@
                                 <span class="value">{{ $totalSelesai }}</span>
                                 <p class="label">Sudah selesai</p>
                             </div>
+                            <div class="hero-stat">
+                                <span class="value">{{ $average_processing_time }}</span>
+                                <p class="label">Rata-rata waktu dikerjakan</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -168,14 +172,69 @@
 
                                     <div class="row g-3">
                                         <div class="col-md-6">
-                                            <input type="text" name="nama" class="form-control" id="nama" placeholder="Nama pelapor" value="{{ old('nama') }}" required>
+                                            <label for="nama" class="form-label fw-semibold">Nama pelapor</label>
+                                            <input type="text" name="nama" class="form-control" id="nama" placeholder="Masukkan nama lengkap" value="{{ old('nama') }}" required>
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="text" class="form-control" name="nik" id="nik" placeholder="NIK" value="{{ old('nik') }}" required>
+                                            <label for="nik" class="form-label fw-semibold">NIK</label>
+                                            <input type="text" class="form-control" name="nik" id="nik" placeholder="16 digit NIK" value="{{ old('nik') }}" inputmode="numeric" pattern="[0-9]{16,20}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="email" class="form-label fw-semibold">Email</label>
+                                            <input type="email" name="email" class="form-control" id="email" placeholder="email@contoh.com" value="{{ old('email') }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="no_hp" class="form-label fw-semibold">No. HP</label>
+                                            <input type="text" name="no_hp" class="form-control" id="no_hp" placeholder="08xxxxxxxxxx" value="{{ old('no_hp') }}" inputmode="tel" required>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <label for="judul_laporan" class="form-label fw-semibold">Judul laporan</label>
+                                            <input type="text" name="judul_laporan" class="form-control" id="judul_laporan" placeholder="Contoh: Jalan rusak di depan pasar" value="{{ old('judul_laporan') }}" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="kategori" class="form-label fw-semibold">Kategori aduan</label>
+                                            <select name="kategori" id="kategori" class="form-select" required>
+                                                <option value="">Pilih kategori</option>
+                                                <option value="Infrastruktur" @selected(old('kategori') == 'Infrastruktur')>Infrastruktur</option>
+                                                <option value="Lingkungan" @selected(old('kategori') == 'Lingkungan')>Lingkungan</option>
+                                                <option value="Keamanan" @selected(old('kategori') == 'Keamanan')>Keamanan</option>
+                                                <option value="Pelayanan Publik" @selected(old('kategori') == 'Pelayanan Publik')>Pelayanan Publik</option>
+                                                <option value="Kebersihan" @selected(old('kategori') == 'Kebersihan')>Kebersihan</option>
+                                                <option value="Lainnya" @selected(old('kategori') == 'Lainnya')>Lainnya</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="tanggal_kejadian" class="form-label fw-semibold">Tanggal kejadian</label>
+                                            <input type="date" name="tanggal_kejadian" class="form-control" id="tanggal_kejadian" value="{{ old('tanggal_kejadian') }}" max="{{ now()->format('Y-m-d') }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="provinsi" class="form-label fw-semibold">Provinsi</label>
+                                            <input type="text" name="provinsi" class="form-control" id="provinsi" placeholder="Provinsi" value="{{ old('provinsi') }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="kabupaten_kota" class="form-label fw-semibold">Kabupaten/Kota</label>
+                                            <input type="text" name="kabupaten_kota" class="form-control" id="kabupaten_kota" placeholder="Kabupaten atau kota" value="{{ old('kabupaten_kota') }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="kecamatan" class="form-label fw-semibold">Kecamatan</label>
+                                            <input type="text" name="kecamatan" class="form-control" id="kecamatan" placeholder="Kecamatan" value="{{ old('kecamatan') }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="kelurahan" class="form-label fw-semibold">Kelurahan/Desa</label>
+                                            <input type="text" name="kelurahan" class="form-control" id="kelurahan" placeholder="Kelurahan atau desa" value="{{ old('kelurahan') }}" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="rt" class="form-label fw-semibold">RT</label>
+                                            <input type="text" name="rt" class="form-control" id="rt" placeholder="001" value="{{ old('rt') }}" inputmode="numeric" pattern="[0-9]{1,3}" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="rw" class="form-label fw-semibold">RW</label>
+                                            <input type="text" name="rw" class="form-control" id="rw" placeholder="001" value="{{ old('rw') }}" inputmode="numeric" pattern="[0-9]{1,3}" required>
                                         </div>
                                         <div class="col-12">
                                             <label for="alamat" class="form-label fw-semibold">Alamat atau lokasi kejadian</label>
                                             <input type="text" class="form-control" name="alamat" id="alamat" placeholder="Lokasi kejadian" value="{{ old('alamat') }}" required>
+                                            <div class="form-text">Alamat akan terisi otomatis setelah Anda memilih titik di peta, lalu masih bisa diedit manual bila perlu.</div>
                                             <input type="hidden" name="latitude" id="latitude" value="{{ old('latitude') }}">
                                             <input type="hidden" name="longitude" id="longitude" value="{{ old('longitude') }}">
                                         </div>
@@ -192,8 +251,18 @@
                                                     </button>
                                                 </div>
                                                 <div id="reportMap" class="report-map" aria-label="Peta lokasi laporan"></div>
+                                                <div class="row g-3 mt-1">
+                                                    <div class="col-md-6">
+                                                        <label for="latitudeDisplay" class="form-label fw-semibold">Latitude</label>
+                                                        <input type="text" id="latitudeDisplay" class="form-control" value="{{ old('latitude') }}" placeholder="Pilih titik di peta" readonly>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="longitudeDisplay" class="form-label fw-semibold">Longitude</label>
+                                                        <input type="text" id="longitudeDisplay" class="form-control" value="{{ old('longitude') }}" placeholder="Pilih titik di peta" readonly>
+                                                    </div>
+                                                </div>
                                                 <div class="map-picker-footer">
-                                                    <span id="mapStatus" class="map-status">Belum ada titik dipilih.</span>
+                                                    <span id="mapStatus" class="map-status">Belum ada titik dipilih. Klik peta untuk menentukan lokasi aduan.</span>
                                                     <a href="#" id="openInMaps" class="map-link d-none" target="_blank" rel="noopener noreferrer">
                                                         <i class="bi bi-box-arrow-up-right"></i>
                                                         <span>Buka di OpenStreetMap</span>
@@ -202,13 +271,17 @@
                                             </div>
                                         </div>
                                         <div class="col-12">
-                                            <textarea class="form-control" name="isi_laporan" rows="5" placeholder="Jelaskan aduan Anda secara singkat, jelas, dan lengkap" required>{{ old('isi_laporan') }}</textarea>
+                                            <label for="isi_laporan" class="form-label fw-semibold">Isi laporan</label>
+                                            <textarea class="form-control" name="isi_laporan" id="isi_laporan" rows="5" placeholder="Jelaskan aduan Anda secara singkat, jelas, dan lengkap" required>{{ old('isi_laporan') }}</textarea>
+                                            <div class="form-text">Minimal 20 karakter agar kronologi dan kebutuhan penanganan lebih jelas.</div>
                                         </div>
                                         <div class="col-12">
+                                            <label for="foto" class="form-label fw-semibold">Foto pendukung</label>
                                             <div class="file-input">
                                                 <i class="bi bi-image text-muted"></i>
                                                 <input type="file" name="foto" id="foto" required>
                                             </div>
+                                            <div class="form-text">Unggah foto bukti dalam format gambar dengan ukuran maksimal 2 MB.</div>
                                         </div>
                                     </div>
 
@@ -345,6 +418,8 @@
         const addressInput = document.getElementById('alamat');
         const latitudeInput = document.getElementById('latitude');
         const longitudeInput = document.getElementById('longitude');
+        const latitudeDisplay = document.getElementById('latitudeDisplay');
+        const longitudeDisplay = document.getElementById('longitudeDisplay');
         const mapStatus = document.getElementById('mapStatus');
         const openInMaps = document.getElementById('openInMaps');
         const useCurrentLocation = document.getElementById('useCurrentLocation');
@@ -380,6 +455,8 @@
 
                 latitudeInput.value = lat.toFixed(7);
                 longitudeInput.value = lng.toFixed(7);
+                latitudeDisplay.value = lat.toFixed(7);
+                longitudeDisplay.value = lng.toFixed(7);
                 updateMapLink(lat, lng);
             };
 

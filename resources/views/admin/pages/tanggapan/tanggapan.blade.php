@@ -1,50 +1,50 @@
 @extends('admin.layout.app')
 @section('title','Menanggapi Aduan')
 @section('content')
-<style>
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    textarea:-webkit-autofill,
-    textarea:-webkit-sutofill:hover,
-    textarea:-webkit-sutofill:focus,
-    select:-webkit-autofill,
-    select:-webkit-autofill:hover,
-    select:-webkit-autofill:focus{
-        -webkit-text-fill-color: black;
-        -webkit-box-shadow:0 0 0 30px black inset !important;
-    }
-
-</style>
-
-<section class="content mt-5">
-    <div class="card ">
-        <div class="card-header">
-            <h3>{{ $pengaduan->nama }}</h3>
-            <small>{{ $pengaduan->alamat }}</small>
-            <div class="row">
-                <div class="col-4">
-                    <img src="{{ asset('img').'/'.$pengaduan->foto }}" alt="" style="width: 200px;">
+<div class="page-card p-4">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="border rounded-4 p-4 h-100">
+            <h2 class="section-title h3 mb-2">{{ $pengaduan->nama }}</h2>
+            @if($pengaduan->judul_laporan)
+                <div class="fw-semibold mb-2">{{ $pengaduan->judul_laporan }}</div>
+            @endif
+            <p class="text-muted mb-3">{{ $pengaduan->alamat }}</p>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6"><small class="text-muted d-block">Kategori</small><span>{{ $pengaduan->kategori ?? '-' }}</span></div>
+                <div class="col-md-6"><small class="text-muted d-block">Tanggal kejadian</small><span>{{ $pengaduan->tanggal_kejadian ? date('Y-m-d', strtotime($pengaduan->tanggal_kejadian)) : '-' }}</span></div>
+                <div class="col-md-6"><small class="text-muted d-block">Wilayah</small><span>{{ $pengaduan->kelurahan ?? '-' }}, {{ $pengaduan->kecamatan ?? '-' }}, {{ $pengaduan->kabupaten_kota ?? '-' }}, {{ $pengaduan->provinsi ?? '-' }}</span></div>
+                <div class="col-md-6"><small class="text-muted d-block">RT/RW</small><span>{{ $pengaduan->rt ?? '-' }}/{{ $pengaduan->rw ?? '-' }}</span></div>
+                <div class="col-md-6"><small class="text-muted d-block">Email</small><span>{{ $pengaduan->email ?? '-' }}</span></div>
+                <div class="col-md-6"><small class="text-muted d-block">No. HP</small><span>{{ $pengaduan->no_hp ?? '-' }}</span></div>
+            </div>
+            <div class="row g-4 align-items-start">
+                <div class="col-md-4">
+                    <img src="{{ asset('img').'/'.$pengaduan->foto }}" alt="" class="img-fluid rounded-4 border">
                 </div>
-                <div class="col-7">
+                <div class="col-md-8">
                     <p>{{ $pengaduan->isi_laporan }}</p>
-                    <small class="float-right">- {{ date('l, Y-m-d',strtotime($pengaduan->tgl_pengaduan)) }} -</small>
+                    <small class="text-muted">Dikirim pada {{ date('l, Y-m-d',strtotime($pengaduan->tgl_pengaduan)) }}</small>
                 </div>
             </div>
         </div>
-        <div class="card-body">
-            <div class="container-fluid ">
-                <form action="/admin/tanggapi/{{ $pengaduan->id_pengaduan }}"  method="post">
+        </div>
+        <div class="col-lg-5">
+            <div class="border rounded-4 p-4 h-100">
+                <h3 class="h5 mb-3">Tulis Tanggapan</h3>
+                <form action="/admin/tanggapi/{{ $pengaduan->id_pengaduan }}" method="post">
                     @csrf
-                    <div class="form-floating my-3">
-                        <label for="floatingTextarea">Tanggapan</label>
-                        <textarea class="form-control" placeholder="Beri Tanggapan Disini" name="tanggapan" id="tanggapan" required></textarea>
-                      </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                  </form>
-                </div>
+                    <div class="mb-3">
+                        <label for="tanggapan" class="form-label">Tanggapan</label>
+                        <textarea class="form-control" placeholder="Beri tanggapan di sini" name="tanggapan" id="tanggapan" rows="8" required></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary rounded-3">Kirim Tanggapan</button>
+                        <a href="/admin/aduan_masuk" class="btn btn-outline-secondary rounded-3">Kembali</a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-</section>
+</div>
 @endsection

@@ -39,6 +39,9 @@
                 </span>
 
                 <h1 class="title">Aduan dari {{ $pengaduan->nama }}</h1>
+                @if ($pengaduan->judul_laporan)
+                    <p class="lead-text mb-2"><strong>{{ $pengaduan->judul_laporan }}</strong></p>
+                @endif
                 <p class="lead-text">
                     Laporan ini dikirim oleh masyarakat dan dapat dipantau status penanganannya beserta tanggapan petugas.
                 </p>
@@ -56,6 +59,32 @@
                         <span class="meta-label">Lokasi</span>
                         <div class="meta-value">{{ $pengaduan->alamat }}</div>
                     </div>
+                    @if ($pengaduan->kelurahan || $pengaduan->kecamatan || $pengaduan->kabupaten_kota || $pengaduan->provinsi)
+                        <div class="meta-card">
+                            <span class="meta-label">Wilayah</span>
+                            <div class="meta-value">
+                                {{ $pengaduan->kelurahan ?? '-' }}, {{ $pengaduan->kecamatan ?? '-' }}, {{ $pengaduan->kabupaten_kota ?? '-' }}, {{ $pengaduan->provinsi ?? '-' }}
+                            </div>
+                        </div>
+                    @endif
+                    @if ($pengaduan->rt || $pengaduan->rw)
+                        <div class="meta-card">
+                            <span class="meta-label">RT/RW</span>
+                            <div class="meta-value">{{ $pengaduan->rt ?? '-' }}/{{ $pengaduan->rw ?? '-' }}</div>
+                        </div>
+                    @endif
+                    @if ($pengaduan->kategori)
+                        <div class="meta-card">
+                            <span class="meta-label">Kategori</span>
+                            <div class="meta-value">{{ $pengaduan->kategori }}</div>
+                        </div>
+                    @endif
+                    @if ($pengaduan->tanggal_kejadian)
+                        <div class="meta-card">
+                            <span class="meta-label">Tanggal Kejadian</span>
+                            <div class="meta-value">{{ date('d M Y', strtotime($pengaduan->tanggal_kejadian)) }}</div>
+                        </div>
+                    @endif
                     <div class="meta-card">
                         <span class="meta-label">Status</span>
                         <div class="meta-value">
@@ -65,6 +94,24 @@
                             </span>
                         </div>
                     </div>
+                    @if ($pengaduan->email->user->id ?? false)
+                        <div class="meta-card">
+                            <span class="meta-label">Email</span>
+                            <div class="meta-value">{{ $pengaduan->email->user()->email ?? '-' }}</div>
+                        </div>
+                    @endif
+                    @if ($pengaduan->no_hp->user->id ?? false)
+                        <div class="meta-card">
+                            <span class="meta-label">No. HP</span>
+                            <div class="meta-value">{{ $pengaduan->no_hp->user()->no_hp ?? '-' }}</div>
+                        </div>
+                    @endif
+                    @if ($hasCoordinates)
+                        <div class="meta-card">
+                            <span class="meta-label">Koordinat</span>
+                            <div class="meta-value">{{ $pengaduan->latitude }}, {{ $pengaduan->longitude }}</div>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="content-card">

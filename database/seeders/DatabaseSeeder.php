@@ -22,12 +22,16 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        DB:: table('users')->insert([
-            'name'=>'ayok',
-            'email'=>'ayokdwin@gmail.com',
-            'password'=>Hash::make('12345678'),
-            'telp'=>null,
-            'level'=>'administrator'
-        ]);
+        DB::table('users')->updateOrInsert(
+            ['email' => 'ayokdwin@gmail.com'],
+            [
+                'name'=>'ayok',
+                'password'=>Hash::make('12345678'),
+                'telp'=>null,
+                'level'=>'administrator'
+            ]
+        );
+
+        $this->call(PengaduanSeeder::class);
     }
 }

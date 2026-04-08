@@ -1,79 +1,50 @@
-<aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <!-- Brand Logo -->
-    <a href="index3.html" class="brand-link">
-      <img src="{{ asset('adminlte') }}/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-      <span class="brand-text font-weight-light">{{ auth()->user()->level }}</span>
-    </a>
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-      <!-- Sidebar user panel (optional) -->
-      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-        <div class="image">
-          <img src="{{ asset('adminlte') }}/dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+<aside class="admin-sidebar p-3 p-lg-4">
+    <div class="d-flex flex-column h-100">
+        <div class="mb-4">
+            <a href="/admin" class="brand d-flex align-items-center gap-3">
+                <div class="bg-white text-primary rounded-4 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                    <i class="bi bi-grid-1x2-fill fs-4"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold">Admin Pengaduan</div>
+                    <small class="text-white-50">Bootstrap panel</small>
+                </div>
+            </a>
         </div>
-        <div class="info">
-          <a href="#" class="d-block">{{ auth()->user()->name }}</a>
+
+        <div class="rounded-4 p-3 mb-4" style="background: rgba(255,255,255,0.08);">
+            <div class="fw-semibold">{{ auth()->user()->name }}</div>
+            <div class="text-white-50 small">{{ auth()->user()->email }}</div>
         </div>
-      </div>
 
-      <!-- SidebarSearch Form -->
+        <nav class="nav flex-column gap-2">
+            <a href="/admin" class="nav-link {{ $sidebar == 'dashboard' ? 'active' : '' }}">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/admin/aduan_masuk" class="nav-link {{ $sidebar == 'aduan' ? 'active' : '' }}">
+                <i class="bi bi-chat-left-text"></i>
+                <span>Aduan Masuk</span>
+            </a>
+            @if (auth()->user()->level == 'administrator')
+                <a href="/admin/masyarakat" class="nav-link {{ $sidebar == 'masyarakat' ? 'active' : '' }}">
+                    <i class="bi bi-people"></i>
+                    <span>Masyarakat</span>
+                </a>
+                <a href="/admin/petugas" class="nav-link {{ $sidebar == 'petugas' ? 'active' : '' }}">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Petugas</span>
+                </a>
+            @endif
+        </nav>
 
-
-      <!-- Sidebar Menu -->
-      <nav class="mt-2">
-        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-          <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
-               <li class="nav-item">
-                    <a href="/admin" class="nav-link {{ $sidebar == 'dashboard' ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-tachometer-alt"></i>
-                    <p>
-                        Dashboard
-                    </p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="/admin/aduan_masuk" class="nav-link {{ $sidebar == 'aduan' ? 'active' : '' }}">
-                    <i class="nav-icon far fas fa-fw fa-bell"></i>
-                    <p>
-                        Aduan Masuk
-                    </p>
-                    </a>
-                </li>
-                @if (auth()->user()->level=='administrator')
-
-                <li class="nav-item">
-                    <a href="/admin/masyarakat" class="nav-link {{ $sidebar == 'masyarakat' ? 'active' : '' }}">
-                      <i class="nav-icon fas fa-users"></i>
-                      <p>
-                        Masyarakat
-                      </p>
-                    </a>
-                  </li>
-                <li class="nav-item">
-                    <a href="/admin/petugas" class="nav-link {{ $sidebar == 'petugas' ? 'active' : '' }}">
-                      <i class="nav-icon fas fa-user"></i>
-                      <p>
-                        Petugas
-                      </p>
-                    </a>
-                  </li>
-                @endif
-                <li class="nav-item">
-                    <a  href="{{ route('logout') }}"
-                        onclick="event.preventDefault();
-                                        document.getElementById('logout-form').submit();">
-                        {{ __('Logout') }}
-                    </a>
-
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                        @csrf
-                    </form>
-                </li>
-        </ul>
-      </nav>
-      <!-- /.sidebar-menu -->
+        <div class="mt-auto pt-4">
+            <form id="logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-outline-light w-100 rounded-4">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                </button>
+            </form>
+        </div>
     </div>
-    <!-- /.sidebar -->
-  </aside>
+</aside>

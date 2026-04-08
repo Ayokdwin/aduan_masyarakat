@@ -1,165 +1,38 @@
 @extends('admin.layout.app')
 @section('title','Dashboard')
 @section('content')
-<section class="content">
-    <div class="content-header">
-        <div class="container-fluid">
-          <div class="row mb-2">
-            <div class="col-sm-6">
-              <h1 class="m-0">Dashboard</h1>
-            </div><!-- /.col -->
-          </div><!-- /.row -->
-        </div><!-- /.container-fluid -->
-      </div>
-    <div class="container-fluid">
-        <section class="content">
-            <div class="container-fluid">
-              <!-- Info boxes -->
-              <div class="row">
-                <div class="col-12 col-sm-6 col-md-3">
-                  <div class="info-box">
-                    <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-fw fa-bell"></i></span>
+@php
+    $cards = [
+        ['label' => 'Laporan Masuk', 'value' => $pengaduan->count(), 'icon' => 'bi-chat-left-text', 'class' => 'badge-soft-primary'],
+        ['label' => 'Sedang Diproses', 'value' => $pengaduan->where('status', 'proses')->count(), 'icon' => 'bi-hourglass-split', 'class' => 'badge-soft-warning'],
+        ['label' => 'Selesai', 'value' => $pengaduan->where('status', 'selesai')->count(), 'icon' => 'bi-check-circle', 'class' => 'badge-soft-success'],
+        ['label' => 'Administrator', 'value' => $user->where('level', 'administrator')->count(), 'icon' => 'bi-shield-lock', 'class' => 'badge-soft-primary'],
+        ['label' => 'Petugas', 'value' => $user->where('level', 'petugas')->count(), 'icon' => 'bi-person-badge', 'class' => 'badge-soft-warning'],
+        ['label' => 'Masyarakat', 'value' => $user->where('level', 'masyarakat')->count(), 'icon' => 'bi-people', 'class' => 'badge-soft-success'],
+    ];
+@endphp
 
-                    <div class="info-box-content">
-                      <span class="info-box-text">Laporan Masuk</span>
-                      <span class="info-box-number">
-                         {{ $pengaduan->count() }}
-                        <small></small>
-                      </span>
-                    </div>
-                    <!-- /.info-box-content -->
-                  </div>
-                  <!-- /.info-box -->
-                </div>
-                <!-- /.col -->
-                <div class="col-12 col-sm-6 col-md-3">
-                  <div class="info-box mb-3">
-                    <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-fw fa-spinner"></i></span>
-
-                    <div class="info-box-content">
-                      <span class="info-box-text">Sedang Diproses</span>
-                      <span class="info-box-number">{{ $pengaduan->where('status','proses')->count() }}</span>
-                    </div>
-                    <!-- /.info-box-content -->
-                  </div>
-                  <!-- /.info-box -->
-                </div>
-                <!-- /.col -->
-
-                <!-- fix for small devices only -->
-                <div class="clearfix hidden-md-up"></div>
-
-                <div class="col-12 col-sm-6 col-md-3">
-                  <div class="info-box mb-3">
-                    <span class="info-box-icon bg-success elevation-1"><i class="fas fa-check"></i></span>
-
-                    <div class="info-box-content">
-                      <span class="info-box-text">Selesai</span>
-                      <span class="info-box-number">{{ $pengaduan->where('status','selesai')->count() }}</span>
-                    </div>
-                    <!-- /.info-box-content -->
-                  </div>
-                  <!-- /.info-box -->
-                </div>
-                <!-- /.col -->
-                <div class="col-12 col-sm-6 col-md-3">
-                  <div class="info-box mb-3">
-                    <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-user"></i></span>
-
-                    <div class="info-box-content">
-                      <span class="info-box-text">Admin</span>
-                      <span class="info-box-number">{{ $user->where('level','administrator')->count() }}</span>
-                    </div>
-                    <!-- /.info-box-content -->
-                  </div>
-                  <!-- /.info-box -->
-                </div>
-                <!-- /.col -->
-              </div>
-              <!-- /.row -->
-
-
-              <!-- /.row -->
-
-              <!-- Main row -->
-
-              <!-- /.row -->
-            </div><!--/. container-fluid -->
-          </section>
-      <!-- Info boxes -->
-
-      <!-- /.row -->
-
-
-      <!-- /.row -->
-
-      <!-- Main row -->
-
-      <!-- /.row -->
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="section-title">Ringkasan Dashboard</h2>
+        <p class="section-subtitle">Pantau statistik utama sistem pengaduan tanpa komponen tambahan di luar Bootstrap.</p>
     </div>
-    <div class="container-fluid ">
-        <section class="content">
-            <div class="container-fluid">
-              <!-- Info boxes -->
-              <div class="row justify-content-center">
-                <div class="col-12 col-sm-6 col-md-3">
-                  <div class="info-box">
-                    <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-user-tie"></i></span>
+    <a href="/admin/aduan_masuk" class="btn btn-primary rounded-4">
+        <i class="bi bi-arrow-right-circle me-2"></i>Lihat Aduan
+    </a>
+</div>
 
-                    <div class="info-box-content">
-                      <span class="info-box-text">Petugas</span>
-                      <span class="info-box-number">
-                        {{ $user->where('level','petugas')->count() }}
-                        <small></small>
-                      </span>
-                    </div>
-                    <!-- /.info-box-content -->
-                  </div>
-                  <!-- /.info-box -->
+<div class="row g-4">
+    @foreach ($cards as $card)
+        <div class="col-md-6 col-xl-4">
+            <div class="stat-card">
+                <div class="stat-icon {{ $card['class'] }}">
+                    <i class="bi {{ $card['icon'] }}"></i>
                 </div>
-                <!-- /.col -->
-
-                <!-- /.col -->
-
-                <!-- fix for small devices only -->
-                <div class="clearfix hidden-md-up"></div>
-
-
-                <!-- /.col -->
-                <div class="col-12 col-sm-6 col-md-3">
-                  <div class="info-box mb-3">
-                    <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-users"></i></span>
-
-                    <div class="info-box-content">
-                      <span class="info-box-text">Masyarakat </span>
-                      <span class="info-box-number">{{ $user->where('level','masyarakat')->count() }}</span>
-                    </div>
-                    <!-- /.info-box-content -->
-                  </div>
-                  <!-- /.info-box -->
-                </div>
-                <!-- /.col -->
-              </div>
-              <!-- /.row -->
-
-
-              <!-- /.row -->
-
-              <!-- Main row -->
-
-              <!-- /.row -->
-            </div><!--/. container-fluid -->
-          </section>
-      <!-- Info boxes -->
-
-      <!-- /.row -->
-
-
-      <!-- /.row -->
-
-      <!-- Main row -->
-
-      <!-- /.row -->
-    </div><!--/. container-fluid -->
-</section>
+                <div class="text-muted small mb-2">{{ $card['label'] }}</div>
+                <div class="display-6 fw-semibold">{{ $card['value'] }}</div>
+            </div>
+        </div><!-- /.container-fluid -->
+    @endforeach
+</div>
 @endsection
